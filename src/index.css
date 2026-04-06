@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    touch-action: none;
+    overscroll-behavior: none;
+  }
+}
+
+@theme {
+  --animate-dash: dash 20s linear infinite;
+  --animate-ripple: ripple 0.4s ease-out forwards;
+  
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -1000;
+    }
+  }
+  
+  @keyframes ripple {
+    0% {
+      width: 10px;
+      height: 10px;
+      opacity: 1;
+      border-width: 2px;
+    }
+    100% {
+      width: 80px;
+      height: 80px;
+      opacity: 0;
+      border-width: 0px;
+    }
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    /* IE and Edge */
+    -ms-overflow-style: none;
+    /* Firefox */
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(6, 182, 212, 0.3);
+    border-radius: 4px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(6, 182, 212, 0.5);
+  }
+}
